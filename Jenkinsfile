@@ -10,8 +10,7 @@ stages {
 
 stage('Checkout') {
 steps {
-git branch: 'main',
-url: 'https://github.com/Sandhya-L-D/exp5.0.git'
+git branch: 'main', url: 'https://github.com/Sandhya-L-D/exp5.0.git'
 }
 }
 
@@ -37,8 +36,7 @@ usernameVariable: 'DOCKER_USER',
 passwordVariable: 'DOCKER_PASS'
 )
 ]) {
-bat 'docker login -u %DOCKER_USER% -p
-%DOCKER_PASS%'
+bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
 bat 'docker push %DOCKER_IMAGE%:latest'
 bat 'docker logout'
 
